@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Smash Burger</title>
+  <style>
+    :root {
+      --bg-deep: #120000;
+      --bg-brown: #572a00;
+      --cream: #fcf0b8;
+      --orange: #f09601;
+      --orange-deep: #e27300;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 70% 40%, #843800 0%, var(--bg-brown) 45%, var(--bg-deep) 100%);
+      font-family: "Segoe UI", system-ui, sans-serif;
+      color: var(--cream);
+    }
+
+    .kiosk {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .menu-pane {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5vh 0 1.5vh 1.5vh;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .menu-pane img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .side-pane {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      min-width: 0;
+      min-height: 0;
+      padding: 2vh 2vw 2vh 1vw;
+      gap: 1.5vh;
+    }
+
+    .logo-pane {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .logo-pane img {
+      max-width: 85%;
+      max-height: 90%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .qr-pane {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5vw;
+      align-items: center;
+      justify-items: center;
+      min-height: 0;
+    }
+
+    .qr-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2vh;
+      max-width: 100%;
+    }
+
+    .qr-frame {
+      position: relative;
+      background: #fff;
+      padding: 0.8vw;
+      border-radius: 0.4vw;
+      line-height: 0;
+    }
+
+    .qr-frame canvas {
+      display: block;
+      width: min(18vw, 28vh);
+      height: min(18vw, 28vh);
+    }
+
+    .qr-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 18%;
+      height: 18%;
+      background: #fff;
+      border-radius: 20%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2%;
+      box-sizing: border-box;
+    }
+
+    .qr-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-label {
+      font-size: clamp(0.7rem, 1.4vw, 1.15rem);
+      font-weight: 600;
+      color: var(--cream);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .qr-label span {
+      color: var(--orange);
+    }
+
+    @media (max-width: 700px) {
+      html, body {
+        overflow: auto;
+      }
+
+      .kiosk {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .menu-pane {
+        padding: 1rem;
+        max-height: 70vh;
+      }
+
+      .side-pane {
+        grid-template-rows: auto auto;
+        padding: 1rem;
+        gap: 1.5rem;
+      }
+
+      .logo-pane img {
+        max-width: 60%;
+        max-height: 30vh;
+      }
+
+      .qr-frame canvas {
+        width: min(38vw, 160px);
+        height: min(38vw, 160px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="kiosk">
+    <section class="menu-pane" aria-label="Menú">
+      <img src="SSBMenu.svg" alt="Menú Super Smash Burger" />
+    </section>
+
+    <aside class="side-pane">
+      <section class="logo-pane" aria-label="Logo">
+        <img src="logo_completo_fondo.svg" alt="Super Smash Burger" />
+      </section>
+
+      <section class="qr-pane" aria-label="Códigos QR">
+        <div class="qr-block">
+          <div class="qr-frame" id="qr-instagram">
+            <div class="qr-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="ig-grad" cx="30%" cy="107%" r="150%">
+                    <stop offset="0%" stop-color="#fdf497" />
+                    <stop offset="5%" stop-color="#fdf497" />
+                    <stop offset="45%" stop-color="#fd5949" />
+                    <stop offset="60%" stop-color="#d6249f" />
+                    <stop offset="90%" stop-color="#285AEB" />
+                  </radialGradient>
+                </defs>
+                <path fill="url(#ig-grad)" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+              </svg>
+            </div>
+          </div>
+          <p class="qr-label"><span>@</span>supersmashburger.pila</p>
+        </div>
+
+        <div class="qr-block">
+          <div class="qr-frame" id="qr-website">
+            <div class="qr-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="#f09601" stroke-width="1.8"/>
+                <ellipse cx="12" cy="12" rx="4" ry="9" stroke="#f09601" stroke-width="1.8"/>
+                <path d="M3.5 12h17M3.8 8h16.4M3.8 16h16.4" stroke="#e27300" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <p class="qr-label">supersmashburger.com.ar</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script>
+    const QR_SIZE = 280;
+    const QR_OPTS = {
+      width: QR_SIZE,
+      margin: 1,
+      color: { dark: "#120000", light: "#ffffff" },
+      errorCorrectionLevel: "H",
+    };
+
+    function renderQR(containerId, text) {
+      const container = document.getElementById(containerId);
+      const canvas = document.createElement("canvas");
+      container.insertBefore(canvas, container.firstChild);
+      return QRCode.toCanvas(canvas, text, QR_OPTS);
+    }
+
+    Promise.all([
+      renderQR("qr-instagram", "https://www.instagram.com/supersmashburger.pila"),
+      renderQR("qr-website", "https://supersmashburger.com.ar"),
+    ]).catch(function (err) {
+      console.error("QR generation failed:", err);
+    });
+  </script>
+</body>
+</html>
