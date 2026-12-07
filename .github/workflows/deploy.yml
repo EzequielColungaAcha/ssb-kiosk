@@ -30,7 +30,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir _site
-          cp index.html SSBMenu.svg logo_completo_fondo.svg instagramQR.svg webQR.svg _site/
+          cp index.html logo_completo_fondo.svg instagramQR.svg webQR.svg _site/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

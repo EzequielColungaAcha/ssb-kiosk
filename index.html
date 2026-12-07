@@ -8,6 +8,7 @@
     :root {
       --bg-deep: #120000;
       --bg-brown: #572a00;
+      --menu-ink: #562900;
       --cream: #fcf0b8;
       --orange: #f09601;
       --orange-deep: #e27300;
@@ -37,19 +38,203 @@
 
     .menu-pane {
       display: flex;
-      align-items: center;
-      justify-content: center;
+      align-items: stretch;
+      justify-content: stretch;
       padding: 1.5vh 0 1.5vh 1.5vh;
       min-width: 0;
       min-height: 0;
     }
 
-    .menu-pane img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
+    .menu {
+      width: 100%;
+      height: 100%;
+      background: var(--cream);
+      color: var(--menu-ink);
+      border-radius: 0.6vw;
+      padding: 2vh 1.6vw 1.6vh;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2vh;
+      overflow: hidden;
+    }
+
+    .menu-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1vw;
+      flex-shrink: 0;
+    }
+
+    .menu-header h1 {
+      font-size: clamp(1.1rem, 2.2vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--menu-ink);
+    }
+
+    .menu-header p {
+      font-size: clamp(0.65rem, 1.1vw, 0.9rem);
+      opacity: 0.75;
+      text-align: right;
+    }
+
+    .menu-table-wrap {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .menu-table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .menu-table th {
+      font-size: clamp(0.65rem, 1.15vw, 0.95rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.4vh 0.4vw 0.8vh;
+      border-bottom: 2px solid rgba(86, 41, 0, 0.25);
+      color: var(--orange-deep);
+    }
+
+    .menu-table th:nth-child(3),
+    .menu-table th:nth-child(4),
+    .menu-table td.price,
+    .menu-table td.combo {
+      text-align: right;
+      width: 16%;
+    }
+
+    .menu-table th:nth-child(2),
+    .menu-table td.variant {
+      width: 14%;
+      text-align: left;
+    }
+
+    .menu-table td {
+      vertical-align: middle;
+      padding: 0.55vh 0.4vw;
+      font-size: clamp(0.7rem, 1.2vw, 1rem);
+      border-bottom: 1px solid rgba(86, 41, 0, 0.08);
+    }
+
+    .menu-table tr.burger-start td {
+      border-top: 1px solid rgba(86, 41, 0, 0.18);
+    }
+
+    .menu-table .burger-cell {
+      width: 54%;
+      padding-right: 0.8vw;
+    }
+
+    .menu-table .burger-name {
+      display: block;
+      font-size: clamp(0.85rem, 1.5vw, 1.25rem);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .menu-table .burger-desc {
+      display: block;
+      margin-top: 0.35vh;
+      font-size: clamp(0.55rem, 0.95vw, 0.78rem);
+      line-height: 1.25;
+      opacity: 0.72;
+      font-weight: 400;
+    }
+
+    .menu-table .variant {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: clamp(0.65rem, 1.1vw, 0.9rem);
+    }
+
+    .menu-table .variant[data-variant="doble"] {
+      color: var(--orange-deep);
+    }
+
+    .menu-table .price,
+    .menu-table .combo {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .menu-table .combo {
+      color: var(--orange-deep);
+    }
+
+    .menu-footer {
+      flex-shrink: 0;
+      display: grid;
+      gap: 0.8vh;
+      padding-top: 0.6vh;
+      border-top: 2px solid rgba(86, 41, 0, 0.2);
+    }
+
+    .sides {
+      display: grid;
+      gap: 1vh;
+    }
+
+    .side-block {
+      display: grid;
+      gap: 0.45vh;
+    }
+
+    .side-section {
+      font-size: clamp(0.8rem, 1.35vw, 1.1rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .side-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1vw;
+    }
+
+    .side-info {
+      min-width: 0;
+      display: grid;
+      gap: 0.15vh;
+    }
+
+    .side-name {
+      font-size: clamp(0.8rem, 1.35vw, 1.1rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .side-block .side-section + .side-row .side-name {
+      font-size: clamp(0.7rem, 1.15vw, 0.95rem);
+      font-weight: 700;
+    }
+
+    .side-desc {
+      font-size: clamp(0.55rem, 0.95vw, 0.78rem);
+      opacity: 0.72;
+    }
+
+    .side-price {
+      flex-shrink: 0;
+      margin-left: auto;
+      text-align: right;
+      font-weight: 700;
+      font-size: clamp(0.75rem, 1.25vw, 1.05rem);
+      font-variant-numeric: tabular-nums;
     }
 
     .side-pane {
@@ -69,10 +254,10 @@
     }
 
     .logo-pane img {
-      max-width: 85%;
-      max-height: 90%;
-      width: auto;
-      height: auto;
+      max-width: 96%;
+      max-height: 96%;
+      width: 96%;
+      height: 96%;
       object-fit: contain;
     }
 
@@ -129,7 +314,21 @@
 
       .menu-pane {
         padding: 1rem;
-        max-height: 70vh;
+        max-height: none;
+      }
+
+      .menu {
+        height: auto;
+        border-radius: 12px;
+        padding: 1rem;
+      }
+
+      .menu-table-wrap {
+        overflow: visible;
+      }
+
+      .menu-table {
+        height: auto;
       }
 
       .side-pane {
@@ -153,7 +352,30 @@
 <body>
   <main class="kiosk">
     <section class="menu-pane" aria-label="Menú">
-      <img src="SSBMenu.svg" alt="Menú Super Smash Burger" />
+      <div class="menu">
+        <header class="menu-header">
+          <h1>Menú</h1>
+          <p>Simple −$2.000 · Triple +$2.500</p>
+        </header>
+
+        <div class="menu-table-wrap">
+          <table class="menu-table">
+            <thead>
+              <tr>
+                <th scope="col">Hamburguesa</th>
+                <th scope="col">Variación</th>
+                <th scope="col">Precio</th>
+                <th scope="col">Combo</th>
+              </tr>
+            </thead>
+            <tbody id="menu-body"></tbody>
+          </table>
+        </div>
+
+        <footer class="menu-footer">
+          <div class="sides" id="menu-sides"></div>
+        </footer>
+      </div>
     </section>
 
     <aside class="side-pane">
@@ -174,5 +396,156 @@
       </section>
     </aside>
   </main>
+
+  <script>
+    const PAPAS = 4000;
+    const BEBIDA = 2500;
+    const COMBO_DISCOUNT = 1000;
+    const COMBO_ADDON = PAPAS + BEBIDA - COMBO_DISCOUNT;
+    const SIMPLE_DELTA = -2000;
+    const TRIPLE_DELTA = 2500;
+
+    const burgers = [
+      {
+        name: "Clásica",
+        desc: "Pan de papa, carne smash, queso cheddar.",
+        doble: 9000,
+      },
+      {
+        name: "Americana",
+        desc: "Pan de papa, carne smash, queso cheddar, lechuga, tomate, salsa.",
+        doble: 10000,
+      },
+      {
+        name: "Oklahoma",
+        desc: "Pan de papa, carne smash, queso cheddar, cebolla grillada junto a la carne.",
+        doble: 10000,
+      },
+      {
+        name: "Palta",
+        desc: "Pan de papa, carne smash, queso cheddar, palta con albahaca y ajo, huevo.",
+        doble: 10000,
+      },
+      {
+        name: "Bacon Jam",
+        desc: "Pan de papa, carne smash, queso cheddar, panceta ahumada caramelizada.",
+        doble: 11000,
+      },
+    ];
+
+    const sideSections = [
+      {
+        items: [
+          {
+            name: "Papas fritas",
+            desc: "Cono de papas fritas.",
+            price: PAPAS,
+          },
+        ],
+      },
+      {
+        title: "Bebidas",
+        items: [
+          {
+            name: "Gaseosa",
+            desc: "500cc línea Coca-Cola.",
+            price: BEBIDA,
+          },
+          {
+            name: "Agua",
+            desc: "Botella de 500cc marca Aguas de Pila.",
+            price: 1500,
+          },
+        ],
+      },
+    ];
+
+    const variants = [
+      { key: "simple", label: "Simple", delta: SIMPLE_DELTA },
+      { key: "doble", label: "Doble", delta: 0 },
+      { key: "triple", label: "Triple", delta: TRIPLE_DELTA },
+    ];
+
+    function formatPrice(value) {
+      return "$" + value.toLocaleString("es-AR");
+    }
+
+    function renderMenu() {
+      const body = document.getElementById("menu-body");
+      const fragment = document.createDocumentFragment();
+
+      burgers.forEach(function (burger) {
+        variants.forEach(function (variant, index) {
+          const price = burger.doble + variant.delta;
+          const combo = price + COMBO_ADDON;
+          const row = document.createElement("tr");
+          if (index === 0) row.className = "burger-start";
+
+          if (index === 0) {
+            const nameCell = document.createElement("td");
+            nameCell.className = "burger-cell";
+            nameCell.rowSpan = variants.length;
+            nameCell.innerHTML =
+              '<span class="burger-name"></span><span class="burger-desc"></span>';
+            nameCell.querySelector(".burger-name").textContent = burger.name;
+            nameCell.querySelector(".burger-desc").textContent = burger.desc;
+            row.appendChild(nameCell);
+          }
+
+          const variantCell = document.createElement("td");
+          variantCell.className = "variant";
+          variantCell.dataset.variant = variant.key;
+          variantCell.textContent = variant.label;
+          row.appendChild(variantCell);
+
+          const priceCell = document.createElement("td");
+          priceCell.className = "price";
+          priceCell.textContent = formatPrice(price);
+          row.appendChild(priceCell);
+
+          const comboCell = document.createElement("td");
+          comboCell.className = "combo";
+          comboCell.textContent = formatPrice(combo);
+          row.appendChild(comboCell);
+
+          fragment.appendChild(row);
+        });
+      });
+
+      body.appendChild(fragment);
+
+      const sidesRoot = document.getElementById("menu-sides");
+      sideSections.forEach(function (section) {
+        const block = document.createElement("div");
+        block.className = "side-block";
+
+        if (section.title) {
+          const heading = document.createElement("h2");
+          heading.className = "side-section";
+          heading.textContent = section.title;
+          block.appendChild(heading);
+        }
+
+        section.items.forEach(function (item) {
+          const row = document.createElement("div");
+          row.className = "side-row";
+          row.innerHTML =
+            '<div class="side-info">' +
+            '<span class="side-name"></span>' +
+            '<span class="side-desc"></span>' +
+            "</div>" +
+            '<span class="side-price"></span>';
+          row.querySelector(".side-name").textContent = item.name;
+          row.querySelector(".side-desc").textContent = item.desc;
+          row.querySelector(".side-price").textContent = formatPrice(item.price);
+          block.appendChild(row);
+        });
+
+        sidesRoot.appendChild(block);
+      });
+    }
+
+    renderMenu();
+  </script>
 </body>
 </html>
