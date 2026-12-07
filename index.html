@@ -58,28 +58,6 @@
       overflow: hidden;
     }
 
-    .menu-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1vw;
-      flex-shrink: 0;
-    }
-
-    .menu-header h1 {
-      font-size: clamp(1.1rem, 2.2vw, 1.85rem);
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--menu-ink);
-    }
-
-    .menu-header p {
-      font-size: clamp(0.65rem, 1.1vw, 0.9rem);
-      opacity: 0.75;
-      text-align: right;
-    }
-
     .menu-table-wrap {
       flex: 1;
       min-height: 0;
@@ -145,8 +123,8 @@
     .menu-table .burger-desc {
       display: block;
       margin-top: 0.35vh;
-      font-size: clamp(0.55rem, 0.95vw, 0.78rem);
-      line-height: 1.25;
+      font-size: clamp(0.68rem, 1.15vw, 0.95rem);
+      line-height: 1.3;
       opacity: 0.72;
       font-weight: 400;
     }
@@ -191,13 +169,6 @@
       gap: 0.45vh;
     }
 
-    .side-section {
-      font-size: clamp(0.8rem, 1.35vw, 1.1rem);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
     .side-row {
       display: flex;
       align-items: center;
@@ -218,14 +189,15 @@
       letter-spacing: 0.03em;
     }
 
-    .side-block .side-section + .side-row .side-name {
-      font-size: clamp(0.7rem, 1.15vw, 0.95rem);
-      font-weight: 700;
+    .side-desc {
+      font-size: clamp(0.68rem, 1.15vw, 0.95rem);
+      opacity: 0.72;
     }
 
-    .side-desc {
-      font-size: clamp(0.55rem, 0.95vw, 0.78rem);
-      opacity: 0.72;
+    .side-desc .brand {
+      font-family: "Segoe Script", "Brush Script MT", "Apple Chancery", "URW Chancery L", cursive;
+      font-style: italic;
+      font-weight: 400;
     }
 
     .side-price {
@@ -353,11 +325,6 @@
   <main class="kiosk">
     <section class="menu-pane" aria-label="Menú">
       <div class="menu">
-        <header class="menu-header">
-          <h1>Menú</h1>
-          <p>Simple −$2.000 · Triple +$2.500</p>
-        </header>
-
         <div class="menu-table-wrap">
           <table class="menu-table">
             <thead>
@@ -418,12 +385,12 @@
       },
       {
         name: "Oklahoma",
-        desc: "Pan de papa, carne smash, queso cheddar, cebolla grillada junto a la carne.",
+        desc: "Pan de papa, carne smash, queso cheddar, cebolla grillada.",
         doble: 10000,
       },
       {
         name: "Palta",
-        desc: "Pan de papa, carne smash, queso cheddar, palta con albahaca y ajo, huevo.",
+        desc: "Pan de papa, carne smash, queso cheddar, palta, huevo.",
         doble: 10000,
       },
       {
@@ -444,16 +411,15 @@
         ],
       },
       {
-        title: "Bebidas",
         items: [
           {
             name: "Gaseosa",
-            desc: "500cc línea Coca-Cola.",
+            desc: 'Botella de 500cc línea <span class="brand">Coca-Cola</span>.',
             price: BEBIDA,
           },
           {
             name: "Agua",
-            desc: "Botella de 500cc marca Aguas de Pila.",
+            desc: 'Botella de 500cc marca <span class="brand">Aguas de Pila</span>.',
             price: 1500,
           },
         ],
@@ -519,13 +485,6 @@
         const block = document.createElement("div");
         block.className = "side-block";
 
-        if (section.title) {
-          const heading = document.createElement("h2");
-          heading.className = "side-section";
-          heading.textContent = section.title;
-          block.appendChild(heading);
-        }
-
         section.items.forEach(function (item) {
           const row = document.createElement("div");
           row.className = "side-row";
@@ -536,7 +495,7 @@
             "</div>" +
             '<span class="side-price"></span>';
           row.querySelector(".side-name").textContent = item.name;
-          row.querySelector(".side-desc").textContent = item.desc;
+          row.querySelector(".side-desc").innerHTML = item.desc;
           row.querySelector(".side-price").textContent = formatPrice(item.price);
           block.appendChild(row);
         });
